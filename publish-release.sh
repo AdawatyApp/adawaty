@@ -68,4 +68,4 @@ if [ -z "$URL" ]; then
 fi
 
 echo "لينك التحميل المباشر: $URL"
-echo "صفحة التحميل: https://gouda1976.github.io/adawaty/"
+echo "صفحة التحميل: https://adawatyapp.github.io/adawaty/"
