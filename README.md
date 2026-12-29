@@ -2,7 +2,7 @@
 
 صفحة تحميل تطبيق **أدواتي** (أندرويد)، مستضافة على GitHub Pages، وكل نسخة بتتنشر كـ GitHub Release وبيبقى الـ APK مرفق معاها.
 
-- صفحة التحميل: https://gouda1976.github.io/adawaty/
+- صفحة التحميل: https://adawatyapp.github.io/adawaty/
 - الإصدارات: https://github.com/AdawatyApp/adawaty/releases
 
 ## إزاي الصفحة بتشتغل
