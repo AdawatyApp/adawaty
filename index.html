@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدواتي — تحميل التطبيق</title>
+<meta name="description" content="أدواتي: صندوق أدوات أندرويد واحد — تحميل الفيديوهات، استخراج الصوت MP3، تحويل الصيغ، أدوات PDF، ضغط الملفات، QR، والمزيد.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314b8a6'/%3E%3Cpath d='M20 40l10-10 4 4-10 10z' fill='%230b0f14'/%3E%3Ccircle cx='42' cy='24' r='8' fill='none' stroke='%230b0f14' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f14; --card:#131b24; --card2:#0f151d; --line:#1f2b38;
+    --text:#e8eef5; --muted:#93a4b8; --accent:#14b8a6; --accent2:#0ea5e9; --ok:#22c55e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, #12222b 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:32px 18px 56px}
+  .hero{text-align:center;padding:8px 0 6px}
+  .logo{
+    width:92px;height:92px;margin:0 auto 14px;border-radius:24px;
+    background:linear-gradient(140deg,var(--accent) 0%,var(--accent2) 100%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 18px 40px -18px rgba(20,184,166,.75);
+  }
+  .logo svg{width:52px;height:52px;display:block}
+  h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:-.5px}
+  .tag{color:var(--muted);margin:0 auto;max-width:520px;font-size:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .latest{margin-top:26px}
+  .latest .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--accent);
+    background:rgba(20,184,166,.1);border:1px solid rgba(20,184,166,.28);
+    padding:5px 12px;border-radius:999px;font-weight:600
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+  .ver{font-size:1.55rem;font-weight:700;margin:12px 0 2px}
+  .meta{color:var(--muted);font-size:.92rem}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:18px 0 10px;padding:15px 20px;border-radius:14px;text-decoration:none;
+    background:linear-gradient(180deg,#19c2ae,#0f9d8e);color:#04211d;font-weight:800;font-size:1.05rem;
+    box-shadow:0 12px 26px -14px rgba(20,184,166,.9);border:0
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+  .sha{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);
+    border-radius:12px;padding:9px 12px;font-size:.78rem;color:var(--muted);overflow:hidden}
+  .sha code{color:#c9d6e4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:left;flex:1}
+  .copy{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:9px;
+    padding:4px 9px;font-size:.75rem;cursor:pointer;font-family:inherit;flex:none}
+  .copy:hover{color:var(--text);border-color:#2b3a4b}
+  h2{font-size:1.12rem;margin:34px 0 12px;color:#dbe6f2}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+  .row .v{font-weight:700}
+  .row .d{color:var(--muted);font-size:.82rem}
+  .row a{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
+  .row a:hover{text-decoration:underline}
+  ol.steps{margin:0;padding-inline-start:20px;color:#cfdae6}
+  ol.steps li{margin:7px 0}
+  .muted{color:var(--muted)}
+  .note{font-size:.86rem;color:var(--muted);margin-top:10px}
+  .notes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:#cfdae6;font-size:.93rem;white-space:pre-line}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.82rem}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #33465a}
+  .skel{height:20px;border-radius:8px;background:linear-gradient(90deg,#16202b,#1d2937,#16202b);
+    background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media (max-width:420px){ h1{font-size:1.8rem} .wrap{padding:24px 14px 44px} }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="26" width="44" height="24" rx="6" fill="#04211d"/>
+        <path d="M24 26v-4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4" stroke="#04211d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M24 38h6M34 38h6" stroke="#19c2ae" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>أدواتي</h1>
+    <p class="tag">كل الأدوات في تطبيق واحد: تحميل الفيديوهات، استخراج الصوت MP3، تحويل الصيغ، أدوات PDF، ضغط الملفات، QR، والمزيد.</p>
+  </section>
+
+  <section class="card latest" id="latest" aria-live="polite">
+    <div class="head">
+      <span class="pill"><span class="dot"></span> أحدث نسخة</span>
+      <span class="meta" id="latest-date"></span>
+    </div>
+    <div class="ver" id="latest-ver"><span class="skel" style="display:inline-block;width:150px"></span></div>
+    <div class="meta" id="latest-meta">جاري تحميل بيانات النسخة…</div>
+    <a class="btn" id="latest-btn" href="#" aria-disabled="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="latest-btn-text">تحميل APK</span>
+    </a>
+    <div class="sha" id="latest-sha" hidden>
+      <span>SHA-256</span>
+      <code id="sha-val"></code>
+      <button class="copy" id="sha-copy" type="button">نسخ</button>
+    </div>
+    <div class="notes" id="latest-notes" hidden></div>
+    <p class="note" id="latest-note" hidden></p>
+  </section>
+
+  <h2>النسخ السابقة</h2>
+  <div class="list" id="versions">
+    <div class="row"><div class="skel" style="width:60%"></div></div>
+  </div>
+
+  <h2>طريقة التثبيت</h2>
+  <section class="card">
+    <ol class="steps">
+      <li>نزّل ملف <b>APK</b> من الزر اللي فوق.</li>
+      <li>لو ظهر تحذير إن التثبيت من مصدر غير معروف، اسمح للمتصفح أو مدير الملفات بالتثبيت.</li>
+      <li>افتح الملف واضغط <b>تثبيت</b>، واستنى ثانية لحد ما يخلص.</li>
+      <li>لو عندك نسخة قديمة متثبتة، التثبيت بيحدّثها من غير ما تمسح بياناتك.</li>
+    </ol>
+    <p class="note">التطبيق أندرويد فقط. لو التحميل مفتحش، جرّب من متصفح Chrome.</p>
+  </section>
+
+  <footer>
+    <p>أدواتي — التطبيق مجاني، وأحدث نسخة دائمًا في الأعلى.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var REPO = "AdawatyApp/adawaty"; // injected at publish time
+  var API = "https://api.github.com/repos/" + REPO + "/releases?per_page=30";
+  var elVer = document.getElementById("latest-ver");
+  var elMeta = document.getElementById("latest-meta");
+  var elDate = document.getElementById("latest-date");
+  var btn = document.getElementById("latest-btn");
+  var btnText = document.getElementById("latest-btn-text");
+  var shaBox = document.getElementById("latest-sha");
+  var shaVal = document.getElementById("sha-val");
+  var note = document.getElementById("latest-note");
+  var list = document.getElementById("versions");
+
+  function mb(bytes) {
+    if (!bytes) return "";
+    return (bytes / 1048576).toFixed(1) + " ميجا";
+  }
+  function arDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) { return ""; }
+  }
+  function apkOf(rel) {
+    var a = rel.assets || [];
+    for (var i = 0; i < a.length; i++) {
+      if (/\.apk$/i.test(a[i].name)) return a[i];
+    }
+    return null;
+  }
+  function shaOf(rel) {
+    var m = (rel.body || "").match(/sha-?256[^a-f0-9]{0,20}([a-f0-9]{64})/i);
+    return m ? m[1] : "";
+  }
+  function versionLabel(rel) {
+    return (rel.tag_name || rel.name || "").replace(/^v/i, "");
+  }
+  function fallback(msg) {
+    elVer.textContent = "لسه مفيش نسخة منشورة";
+    elMeta.textContent = msg || "جرّب تحديث الصفحة.";
+    elDate.textContent = "";
+    list.innerHTML = '<div class="row"><div class="d">مفيش نسخ سابقة.</div></div>';
+  }
+
+  fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (rels) {
+      rels = (rels || []).filter(function (r) { return !r.draft; });
+      if (!rels.length) { fallback(); return; }
+      rels.sort(function (a, b) {
+        return new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at);
+      });
+      var latest = rels[0], asset = apkOf(latest), sha = shaOf(latest);
+      elVer.textContent = "النسخة " + versionLabel(latest);
+      elDate.textContent = arDate(latest.published_at || latest.created_at);
+      var bits = [];
+      if (asset && asset.size) bits.push(mb(asset.size));
+      if (asset && asset.download_count != null) bits.push(asset.download_count + " تحميل");
+      elMeta.textContent = bits.join(" • ") || "جاهزة للتحميل";
+      if (asset) {
+        btn.href = asset.browser_download_url;
+        btn.removeAttribute("aria-disabled");
+        btnText.textContent = "تحميل APK" + (asset.size ? " (" + mb(asset.size) + ")" : "");
+      } else {
+        btnText.textContent = "النسخة دي من غير ملف";
+        note.hidden = false;
+        note.textContent = "مفيش ملف APK مرفوع على النسخة دي.";
+      }
+      if (sha) { shaVal.textContent = sha; shaBox.hidden = false; }
+      var notesEl = document.getElementById("latest-notes");
+      var clean = (latest.body || "")
+        .split("\n")
+        .filter(function (l) { return !/^\s*(SHA-?256|الحجم)\s*[:：]/i.test(l); })
+        .join("\n").trim();
+      if (clean) { notesEl.textContent = clean; notesEl.hidden = false; }
+
+      var rest = rels.slice(1);
+      if (!rest.length) {
+        list.innerHTML = '<div class="row"><div class="d">دي أول نسخة منشورة.</div></div>';
+      } else {
+        list.innerHTML = rest.map(function (r) {
+          var a = apkOf(r), s = shaOf(r);
+          var href = a ? a.browser_download_url : "#";
+          var d = [arDate(r.published_at || r.created_at), a && a.size ? mb(a.size) : "", s ? "sha256 " + s.slice(0, 10) + "…" : ""]
+            .filter(Boolean).join(" • ");
+          return '<div class="row"><div><div class="v">' + versionLabel(r) + '</div><div class="d">' + d +
+            '</div></div><a href="' + href + '" rel="noopener">تحميل</a></div>';
+        }).join("");
+      }
+    })
+    .catch(function () {
+      fallback("تعذّر تحميل قائمة النسخ دلوقتي. جرّب تحديث الصفحة.");
+    });
+
+  var copyBtn = document.getElementById("sha-copy");
+  copyBtn.addEventListener("click", function () {
+    var t = shaVal.textContent || "";
+    if (!t) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(t);
+    copyBtn.textContent = "اتنسخ";
+    setTimeout(function () { copyBtn.textContent = "نسخ"; }, 1500);
+  });
+})();
+</script>
+</body>
+</html>
