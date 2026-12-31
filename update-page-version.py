@@ -48,6 +48,22 @@ def put_file(repo, token, path, text, message):
     print("%s updated" % path)
 
 
+def total_downloads(repo, token):
+    """إجمالي تحميلات كل النسخ من GitHub (download_count على كل أصل)."""
+    total, page = 0, 1
+    while True:
+        rels = call("GET", "/repos/%s/releases?per_page=100&page=%d" % (repo, page), token)
+        if not isinstance(rels, list) or not rels:
+            break
+        for r in rels:
+            for a in r.get("assets") or []:
+                total += a.get("download_count") or 0
+        if len(rels) < 100:
+            break
+        page += 1
+    return total
+
+
 def main():
     if len(sys.argv) < 6:
         print(__doc__)
@@ -71,11 +87,14 @@ def main():
              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
              "version.json: %s" % version)
 
+    dl = total_downloads(repo, token)
     html = base64.b64decode(
         call("GET", "/repos/%s/contents/index.html?ref=main" % repo, token)["content"]).decode()
     new, n = re.subn(
-        r'version:\s*"[^"]*",\s*\n\s*url:\s*"[^"]*",\s*\n\s*size:\s*\d+,\s*\n\s*sha:\s*"[^"]*"',
-        'version: "%s",\n    url: "%s",\n    size: %d,\n    sha: "%s"' % (version, url, size, sha),
+        r'version:\s*"[^"]*",\s*\n\s*url:\s*"[^"]*",\s*\n\s*size:\s*\d+,\s*\n\s*sha:\s*"[^"]*"'
+        r'(?:\s*,\s*\n\s*downloads:\s*\d+)?',
+        'version: "%s",\n    url: "%s",\n    size: %d,\n    sha: "%s",\n    downloads: %d'
+        % (version, url, size, sha, dl),
         html, count=1)
     if n != 1:
         print("STATIC block not found in index.html - page not updated")
