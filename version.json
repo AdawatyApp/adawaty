@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.10",
-  "versionCode": 216,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.10/adawaty-2.5.10.apk",
-  "sha256": "f09e6e6084259483dc05651f4d8b2bfd6d6ec6133c29a9d45497951b93735f6e",
-  "size": 73952703,
-  "notes": "عارض البوربوينت اتصلح: الشرائح والجداول والصور بتظهر زي الأصل، والزوم مظبوط، وملفات ppsx و potm بتتفتح. ومحرك يوتيوب اتحدّث (الحجم بقى أكبر).\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.11",
+  "versionCode": 217,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.11/adawaty-2.5.11.apk",
+  "sha256": "d0e3c58329bd9c056fcf3fde7823cea8b5eec859ac2c68ed9a54cb173b676dd4",
+  "size": 73953707,
+  "notes": "إصلاح التحديث من داخل التطبيق: التثبيت مابقاش يتوه لو التطبيق مش على الشاشة، بيظهر إشعار يفتح التثبيت، والنتيجة بتظهر في مربّع مش رسالة سريعة، وكل خطوة بتتسجل في «آخر خطأ».\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
