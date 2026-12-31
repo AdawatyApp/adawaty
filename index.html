@@ -262,5 +262,24 @@
 })();
 </script>
 <!-- refresh -->
+<!-- GoatCounter: عدّاد زيارات بدون كوكيز ولا تتبع شخصي -->
+<script data-goatcounter="https://adawaty.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  // ضغطة زر التحميل تُحسب كحدث منفصل، عشان نفرّق بين زائر وضغطة تحميل.
+  function countDownload() {
+    if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
+    window.goatcounter.count({ path: "download-apk", title: "تحميل APK", event: true });
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    while (el && el.nodeType === 1 && el.tagName !== "A") el = el.parentElement;
+    if (!el || el.tagName !== "A") return;
+    var href = el.getAttribute("href") || "";
+    if (el.id === "latest-btn" || /\.apk(\?|$)/i.test(href)) countDownload();
+  }, true);
+})();
+</script>
 </body>
 </html>
