@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.6",
-  "versionCode": 212,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.6/adawaty-2.5.6.apk",
-  "sha256": "0ada00e25bf422f18cb7e12b08315b76b3954f9f6e0b3ebc1eb1003a9b5616de",
-  "size": 52526635,
-  "notes": "التطبيق بقى يحدّث نفسه من جوه: بيبص لو فيه نسخة أحدث، ينزّلها، يتأكد من حجمها وهاشها، وبعدين يثبّتها. لو التنزيل طلع ناقص بيرفضه ويعيده بدل ما يفشل التثبيت.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.7",
+  "versionCode": 213,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.7/adawaty-2.5.7.apk",
+  "sha256": "7ffa4e7e8ddff8ea94b06ae13c6613b4030b2068bec180fda189ee87ccfe7727",
+  "size": 52528805,
+  "notes": "زرار «إيقاف» أثناء تنزيل التحديث (يقطع التحميل ويمسح الملف الناقص)، ومفتاح للتحقق اليومي التلقائي، ولينك موقع التطبيق في about.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
