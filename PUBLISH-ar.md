@@ -36,3 +36,28 @@ GH_TOKEN=<التوكن> ./publish-release.sh /downloads/adawaty-2.2.171.apk "ا�
 ```bash
 python3 update-page-version.py <التوكن> AdawatyApp/adawaty <رقم النسخة> <ملف الـAPK>
 ```
+
+## version.json — اللي التطبيق بيقراه عشان يحدّث نفسه
+
+كل نشر بيكتب كمان ملف `version.json` في جذر الموقع، بنفس بيانات الـAPK المرفوع بالظبط:
+
+```json
+{
+  "versionName": "2.5.5",
+  "versionCode": 211,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.5/adawaty-2.5.5.apk",
+  "sha256": "<بصمة الملف المرفوع>",
+  "size": 52522988,
+  "notes": "<سطر التغيير>"
+}
+```
+
+اللينك: https://adawatyapp.github.io/adawaty/version.json
+
+الأمر بقى بياخد رقم الـversionCode كوسيط تالت:
+
+```bash
+GH_TOKEN=<التوكن> ./publish-release.sh <ملف.apk> "<سطر التغيير>" <versionCode>
+```
+
+لو الـversionCode مش موجود، السكربت بيكتب باقي البيانات من غير ما يوقف.
