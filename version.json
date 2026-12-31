@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.11",
-  "versionCode": 217,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.11/adawaty-2.5.11.apk",
-  "sha256": "d0e3c58329bd9c056fcf3fde7823cea8b5eec859ac2c68ed9a54cb173b676dd4",
-  "size": 73953707,
-  "notes": "إصلاح التحديث من داخل التطبيق: التثبيت مابقاش يتوه لو التطبيق مش على الشاشة، بيظهر إشعار يفتح التثبيت، والنتيجة بتظهر في مربّع مش رسالة سريعة، وكل خطوة بتتسجل في «آخر خطأ».\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.12",
+  "versionCode": 218,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.12/adawaty-2.5.12.apk",
+  "sha256": "19cb20121054c3a80213ee5022e141c35ce5681fdde47f1f8c8311d371e4fbcf",
+  "size": 73953709,
+  "notes": "تحديث رقم النسخة بس، عشان تجربة التحديث من داخل التطبيق. مفيش أي تغيير في السلوك.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
