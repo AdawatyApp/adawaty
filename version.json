@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.13",
-  "versionCode": 219,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.13/adawaty-2.5.13.apk",
-  "sha256": "515f77e8d1e397d0002e24ecde915d25ee291f6e570b1854c6b5ff4a4fe6c355",
-  "size": 73954497,
-  "notes": "إصلاح التحديث من داخل التطبيق: كان بينزّل الملف ويجهّز التثبيت بس ما بيفتحش شاشة تثبيت النظام، فمكنش بيظهر حاجة. كمان استخراج MP3 ما بقاش يحوّل لـm4a من غير ما يقولك، وتقوية في تحديث محرك يوتيوب.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.14",
+  "versionCode": 220,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.14/adawaty-2.5.14.apk",
+  "sha256": "4ab78a2a6deaefcbdc0fa07b8093e70bacabc8141eb010cdb655e0d13dd532f2",
+  "size": 73956179,
+  "notes": "أسماء الملفات العربية وغير اللاتينية كانت بتتشال من اسم الملف المنزّل ويفضل فاضي؛ اختيار MP3 بقى يطلع mp3 فعلاً أو يقولك اتعمل إيه؛ زرار في الإعدادات لصلاحية التثبيت؛ ومحرك يوتيوب بقى يحدّث نفسه حسب عمره مش بعد ما يفشل بس.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
