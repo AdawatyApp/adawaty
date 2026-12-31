@@ -67,5 +67,10 @@ if [ -z "$URL" ]; then
   die "فشل رفع الملف."
 fi
 
+# 3) الصفحة نفسها تشاور على النسخة الجديدة، عشان زر التحميل يشتغل
+#    حتى لو GitHub API مش متاح للزائر (rate limit أو حجب شبكة).
+python3 "$(dirname "$0")/update-page-version.py" "$TOKEN" "$REPO" "$VERSION" "$APK" \
+  || echo "تحذير: الصفحة ما اتحدثتش، لازم تتظبط بإيد."
+
 echo "لينك التحميل المباشر: $URL"
 echo "صفحة التحميل: https://adawatyapp.github.io/adawaty/"
