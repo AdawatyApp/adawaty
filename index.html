@@ -31,8 +31,10 @@
   .logo svg{width:52px;height:52px;display:block}
   h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:-.5px}
   .tag{color:var(--muted);margin:0 auto;max-width:520px;font-size:1rem}
-  .visitors{color:var(--muted);font-size:.85rem;margin:12px 0 0}
-  .visitors b{color:var(--accent);font-weight:700;font-size:.95rem}
+  .stats{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+  .stats b{color:var(--accent);font-weight:700;font-size:.95rem}
+  .stats .sep{color:#33465a}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
   .latest{margin-top:26px}
   .latest .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -93,7 +95,11 @@
     </div>
     <h1>أدواتي</h1>
     <p class="tag">كل الأدوات في تطبيق واحد: تحميل الفيديوهات، استخراج الصوت MP3، تحويل الصيغ، أدوات PDF، ضغط الملفات، QR، والمزيد.</p>
-    <p class="visitors" id="visitors" hidden>أنت الزائر رقم <b id="visitors-n">—</b></p>
+    <p class="stats">
+      <span id="visitors" hidden>أنت الزائر رقم <b id="visitors-n">—</b></span>
+      <span class="sep" id="stats-sep" hidden>•</span>
+      <span id="downloads" hidden>إجمالي التحميلات <b id="downloads-n">—</b> لكل النسخ</span>
+    </p>
   </section>
 
   <section class="card latest" id="latest" aria-live="polite">
@@ -158,8 +164,18 @@
     version: "2.5.15",
     url: "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.15/adawaty-2.5.15.apk",
     size: 73956972,
-    sha: "63a86b8148ddba6016e8094daf3ab683843246a4ac64777712e7c59a13dd38d3"
+    sha: "63a86b8148ddba6016e8094daf3ab683843246a4ac64777712e7c59a13dd38d3",
+    downloads: 0
   };
+  function showDownloads(n) {
+    if (!(n > 0)) return;
+    var box = document.getElementById("downloads");
+    var val = document.getElementById("downloads-n");
+    if (!box || !val) return;
+    val.textContent = n.toLocaleString("en-US");
+    box.hidden = false;
+    if (window.__adawatySyncStats) window.__adawatySyncStats();
+  }
   function renderStatic() {
     elVer.textContent = "النسخة " + STATIC.version;
     elMeta.textContent = mb(STATIC.size) + " • جاهزة للتحميل";
@@ -168,6 +184,7 @@
     btnText.textContent = "تحميل APK (" + mb(STATIC.size) + ")";
     shaVal.textContent = STATIC.sha;
     shaBox.hidden = false;
+    showDownloads(STATIC.downloads);
   }
 
   function mb(bytes) {
@@ -210,6 +227,9 @@
       rels.sort(function (a, b) {
         return new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at);
       });
+      var totalDl = 0;
+      rels.forEach(function (r) { (r.assets || []).forEach(function (a) { totalDl += (a.download_count || 0); }); });
+      showDownloads(totalDl);
       var latest = rels[0], asset = apkOf(latest), sha = shaOf(latest);
       elVer.textContent = "النسخة " + versionLabel(latest);
       elDate.textContent = arDate(latest.published_at || latest.created_at);
@@ -251,6 +271,7 @@
     .catch(function () {
       note.hidden = false;
       note.textContent = "قائمة النسخ مش متاحة دلوقتي، بس زر التحميل فوق شغال. لو مش شغال جرّب تحديث الصفحة.";
+      showDownloads(STATIC.downloads);
       list.innerHTML = '<div class="row"><div class="d">مش قادر أعرض قائمة النسخ دلوقتي.</div></div>';
     });
 
@@ -271,6 +292,14 @@
 <!-- عدّاد الزيارات المرئي: الرقم من GoatCounter نفسه، مجمّع بدون كوكيز -->
 <script>
 (function () {
+  function syncSep() {
+    var sep = document.getElementById("stats-sep");
+    var v = document.getElementById("visitors");
+    var d = document.getElementById("downloads");
+    if (!sep) return;
+    sep.hidden = !(v && d && !v.hidden && !d.hidden);
+  }
+  window.__adawatySyncStats = syncSep;
   var el = document.getElementById("visitors");
   var num = document.getElementById("visitors-n");
   if (!el || !num) return;
@@ -281,6 +310,7 @@
       if (!n) return;
       num.textContent = n.toLocaleString("en-US");
       el.hidden = false;
+      syncSep();
     })
     .catch(function () { /* لو الخدمة مش متاحة، السطر بيفضل مخفي والصفحة زي ما هي */ });
 })();
