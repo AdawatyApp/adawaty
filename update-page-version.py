@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""تحديث النسخة المحفوظة جوه صفحة index.html على GitHub.
+"""تحديث ملفات الموقع بعد كل نشر:
+   1) version.json — مانيفست صغير يقرأه التطبيق عشان يحدّث نفسه من غير GitHub API.
+   2) index.html — القيم المحفوظة جوه الصفحة عشان زر التحميل يشتغل من أول لحظة.
 
-بيخلي زر التحميل يشتغل حتى لو GitHub API مش متاح للزائر (rate limit أو حجب شبكة).
-الاستخدام: python3 update-page-version.py <token> <repo> <version> <apk-file>
+الاستخدام:
+  python3 update-page-version.py <token> <repo> <version> <apk> <versionCode> "<notes>"
 """
-import base64, hashlib, json, os, re, sys, urllib.error, urllib.request
+import base64, hashlib, json, os, re, sys, urllib.request
 
 API = "https://api.github.com"
+OWNER_NAME = "AdawatyApp"
+OWNER_MAIL = "293572211+AdawatyApp@users.noreply.github.com"
 
 
 def call(method, path, token, body=None):
@@ -22,15 +26,53 @@ def call(method, path, token, body=None):
         return json.loads(raw) if raw else {}
 
 
+def put_file(repo, token, path, text, message):
+    cur_sha = ""
+    try:
+        cur = call("GET", "/repos/%s/contents/%s?ref=main" % (repo, path), token)
+        cur_sha = cur.get("sha", "")
+        old = base64.b64decode(cur["content"]).decode()
+        if old == text:
+            print("%s already up to date" % path)
+            return
+    except Exception:
+        pass
+    body = {"message": message,
+            "content": base64.b64encode(text.encode()).decode(),
+            "branch": "main",
+            "author": {"name": OWNER_NAME, "email": OWNER_MAIL},
+            "committer": {"name": OWNER_NAME, "email": OWNER_MAIL}}
+    if cur_sha:
+        body["sha"] = cur_sha
+    call("PUT", "/repos/%s/contents/%s" % (repo, path), token, body)
+    print("%s updated" % path)
+
+
 def main():
-    token, repo, version, apk = sys.argv[1:5]
+    if len(sys.argv) < 6:
+        print(__doc__)
+        return 2
+    token, repo, version, apk, code = sys.argv[1:6]
+    notes = sys.argv[6] if len(sys.argv) > 6 else ""
     size = os.path.getsize(apk)
     with open(apk, "rb") as f:
         sha = hashlib.sha256(f.read()).hexdigest()
     url = "https://github.com/%s/releases/download/v%s/adawaty-%s.apk" % (repo, version, version)
 
-    cur = call("GET", "/repos/%s/contents/index.html?ref=main" % repo, token)
-    html = base64.b64decode(cur["content"]).decode()
+    manifest = {
+        "versionName": version,
+        "versionCode": int(code) if str(code).isdigit() else code,
+        "apkUrl": url,
+        "sha256": sha,
+        "size": size,
+        "notes": notes,
+    }
+    put_file(repo, token, "version.json",
+             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+             "version.json: %s" % version)
+
+    html = base64.b64decode(
+        call("GET", "/repos/%s/contents/index.html?ref=main" % repo, token)["content"]).decode()
     new, n = re.subn(
         r'version:\s*"[^"]*",\s*\n\s*url:\s*"[^"]*",\s*\n\s*size:\s*\d+,\s*\n\s*sha:\s*"[^"]*"',
         'version: "%s",\n    url: "%s",\n    size: %d,\n    sha: "%s"' % (version, url, size, sha),
@@ -38,16 +80,7 @@ def main():
     if n != 1:
         print("STATIC block not found in index.html - page not updated")
         return 1
-    if new == html:
-        print("page already points at %s" % version)
-        return 0
-    body = {"message": "page: point the built-in download button at %s" % version,
-            "content": base64.b64encode(new.encode()).decode(),
-            "branch": "main", "sha": cur["sha"],
-            "author": {"name": "AdawatyApp", "email": "293572211+AdawatyApp@users.noreply.github.com"},
-            "committer": {"name": "AdawatyApp", "email": "293572211+AdawatyApp@users.noreply.github.com"}}
-    call("PUT", "/repos/%s/contents/index.html" % repo, token, body)
-    print("page updated to %s" % version)
+    put_file(repo, token, "index.html", new, "page: point the built-in download button at %s" % version)
     return 0
 
 
