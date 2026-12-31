@@ -300,6 +300,9 @@
     sep.hidden = !(v && d && !v.hidden && !d.hidden);
   }
   window.__adawatySyncStats = syncSep;
+  // أساس عدّاد الزائر: محمد اختار نبدأ من 100 لتعويض الفترة اللي فاتت قبل
+  // ما العدّاد يشتغل على الصفحة. الرقم اللي الزائر بيشوفه = 100 + عدد الزوار الحقيقي.
+  var VISITOR_BASE = 100;
   var el = document.getElementById("visitors");
   var num = document.getElementById("visitors-n");
   if (!el || !num) return;
@@ -308,7 +311,7 @@
     .then(function (d) {
       var n = parseInt(d.count, 10);
       if (!n) return;
-      num.textContent = n.toLocaleString("en-US");
+      num.textContent = (VISITOR_BASE + n).toLocaleString("en-US");
       el.hidden = false;
       syncSep();
     })
