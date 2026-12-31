@@ -100,7 +100,7 @@
     </div>
     <div class="ver" id="latest-ver"><span class="skel" style="display:inline-block;width:150px"></span></div>
     <div class="meta" id="latest-meta">جاري تحميل بيانات النسخة…</div>
-    <a class="btn" id="latest-btn" href="#" aria-disabled="true">
+    <a class="btn" id="latest-btn" href="#" aria-disabled="true" data-goatcounter-click="download-apk" data-goatcounter-title="تحميل APK" data-goatcounter-no-session="1">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span id="latest-btn-text">تحميل APK</span>
     </a>
@@ -241,7 +241,7 @@
           var d = [arDate(r.published_at || r.created_at), a && a.size ? mb(a.size) : "", s ? "sha256 " + s.slice(0, 10) + "…" : ""]
             .filter(Boolean).join(" • ");
           return '<div class="row"><div><div class="v">' + versionLabel(r) + '</div><div class="d">' + d +
-            '</div></div><a href="' + href + '" rel="noopener">تحميل</a></div>';
+            '</div></div><a href="' + href + '" rel="noopener" data-goatcounter-click="download-apk" data-goatcounter-title="تحميل APK" data-goatcounter-no-session="1">تحميل</a></div>';
         }).join("");
       }
     })
@@ -265,21 +265,5 @@
 <!-- GoatCounter: عدّاد زيارات بدون كوكيز ولا تتبع شخصي -->
 <script data-goatcounter="https://adawaty.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
-<script>
-(function () {
-  // ضغطة زر التحميل تُحسب كحدث منفصل، عشان نفرّق بين زائر وضغطة تحميل.
-  function countDownload() {
-    if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
-    window.goatcounter.count({ path: "download-apk", title: "تحميل APK", event: true });
-  }
-  document.addEventListener("click", function (e) {
-    var el = e.target;
-    while (el && el.nodeType === 1 && el.tagName !== "A") el = el.parentElement;
-    if (!el || el.tagName !== "A") return;
-    var href = el.getAttribute("href") || "";
-    if (el.id === "latest-btn" || /\.apk(\?|$)/i.test(href)) countDownload();
-  }, true);
-})();
-</script>
 </body>
 </html>
