@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.8",
-  "versionCode": 214,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.8/adawaty-2.5.8.apk",
-  "sha256": "acbb46ea5acca0d95af5ae51da89314f3eae8202fb4a676f91677bbc8d7c80c2",
-  "size": 52528895,
-  "notes": "إصلاح الزوم في شرائح البوربوينت (المحتوى بقى بيتحرك صح بعد التكبير ومش بيتعدى آخره)، وتاريخ البناء في about.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.9",
+  "versionCode": 215,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.9/adawaty-2.5.9.apk",
+  "sha256": "5f9a18c07cce1e2bf5ba4bd228636f06c0e125fac85c5dcd668b43952834ab8f",
+  "size": 52531913,
+  "notes": "التثبيت بعد التحديث بقى يقولك سبب الفشل بدل ما يقف ساكت، ولو صلاحية التثبيت مقفولة بيفتحلك شاشتها. وملفات .ppt القديمة بقت تتعرّف وتقولك بوضوح إنها صيغة قديمة.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
