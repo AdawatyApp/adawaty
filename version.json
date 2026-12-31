@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.9",
-  "versionCode": 215,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.9/adawaty-2.5.9.apk",
-  "sha256": "5f9a18c07cce1e2bf5ba4bd228636f06c0e125fac85c5dcd668b43952834ab8f",
-  "size": 52531913,
-  "notes": "التثبيت بعد التحديث بقى يقولك سبب الفشل بدل ما يقف ساكت، ولو صلاحية التثبيت مقفولة بيفتحلك شاشتها. وملفات .ppt القديمة بقت تتعرّف وتقولك بوضوح إنها صيغة قديمة.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.10",
+  "versionCode": 216,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.10/adawaty-2.5.10.apk",
+  "sha256": "f09e6e6084259483dc05651f4d8b2bfd6d6ec6133c29a9d45497951b93735f6e",
+  "size": 73952703,
+  "notes": "عارض البوربوينت اتصلح: الشرائح والجداول والصور بتظهر زي الأصل، والزوم مظبوط، وملفات ppsx و potm بتتفتح. ومحرك يوتيوب اتحدّث (الحجم بقى أكبر).\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
