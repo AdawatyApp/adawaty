@@ -9,6 +9,7 @@ API="https://api.github.com"
 TOKEN="${GH_TOKEN:-}"
 APK="${1:-}"
 NOTES="${2:-}"
+VERSION_CODE="${3:-}"
 
 die() { echo "خطأ: $*" >&2; exit 1; }
 
@@ -69,8 +70,9 @@ fi
 
 # 3) الصفحة نفسها تشاور على النسخة الجديدة، عشان زر التحميل يشتغل
 #    حتى لو GitHub API مش متاح للزائر (rate limit أو حجب شبكة).
-python3 "$(dirname "$0")/update-page-version.py" "$TOKEN" "$REPO" "$VERSION" "$APK" \
-  || echo "تحذير: الصفحة ما اتحدثتش، لازم تتظبط بإيد."
+#    وبيحدّث version.json اللي التطبيق بيقراه عشان يحدّث نفسه.
+python3 "$(dirname "$0")/update-page-version.py" "$TOKEN" "$REPO" "$VERSION" "$APK" "${VERSION_CODE:-}" "$NOTES" \
+  || echo "تحذير: ملفات الموقع ما اتحدثتش، لازم تتظبط بإيد."
 
 echo "لينك التحميل المباشر: $URL"
 echo "صفحة التحميل: https://adawatyapp.github.io/adawaty/"
