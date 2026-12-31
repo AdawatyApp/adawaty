@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.7",
-  "versionCode": 213,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.7/adawaty-2.5.7.apk",
-  "sha256": "7ffa4e7e8ddff8ea94b06ae13c6613b4030b2068bec180fda189ee87ccfe7727",
-  "size": 52528805,
-  "notes": "زرار «إيقاف» أثناء تنزيل التحديث (يقطع التحميل ويمسح الملف الناقص)، ومفتاح للتحقق اليومي التلقائي، ولينك موقع التطبيق في about.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.8",
+  "versionCode": 214,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.8/adawaty-2.5.8.apk",
+  "sha256": "acbb46ea5acca0d95af5ae51da89314f3eae8202fb4a676f91677bbc8d7c80c2",
+  "size": 52528895,
+  "notes": "إصلاح الزوم في شرائح البوربوينت (المحتوى بقى بيتحرك صح بعد التكبير ومش بيتعدى آخره)، وتاريخ البناء في about.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
