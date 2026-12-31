@@ -1,0 +1,8 @@
+{
+  "versionName": "2.5.5",
+  "versionCode": 211,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.5/adawaty-2.5.5.apk",
+  "sha256": "7ef0cd36c44d98ffe790be924f25eaab483071f7e4b6a0f86ed4a9bcfd6a7c90",
+  "size": 52522988,
+  "notes": "بقت تنزّل الفيديو من بوستات ثريدز (threads.com و threads.net) وتحفظه mp4، بدل ما تجيب صفحة الويب وتسميه .download."
+}
