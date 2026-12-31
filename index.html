@@ -248,6 +248,7 @@
     .catch(function () {
       note.hidden = false;
       note.textContent = "قائمة النسخ مش متاحة دلوقتي، بس زر التحميل فوق شغال. لو مش شغال جرّب تحديث الصفحة.";
+      list.innerHTML = '<div class="row"><div class="d">مش قادر أعرض قائمة النسخ دلوقتي.</div></div>';
     });
 
   var copyBtn = document.getElementById("sha-copy");
