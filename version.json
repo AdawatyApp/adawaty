@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.16",
-  "versionCode": 222,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.16/adawaty-2.5.16.apk",
-  "sha256": "8e861f0195cfc71b1d9476ffa2a1954a7bd75c4691e556af76215c65fcbcec41",
-  "size": 73957857,
-  "notes": "قارئ الأكواد بقى يقرا QR والباركود العادي (EAN-13/EAN-8/UPC/Code128/Code39/Code93/ITF/Codabar) من غير ما تختار النوع، وبيدوّر على الكود جوه الصورة (الأرباع ونصف الحجم) وبيجرّب ٤ اتجاهات والألوان المعكوسة.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.17",
+  "versionCode": 223,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.17/adawaty-2.5.17.apk",
+  "sha256": "a26518f7a6afb18b21b801a1158e4ed211351f27d40c152b21abc36890e5b2a6",
+  "size": 73958126,
+  "notes": "تحديث أمني: تشديد تحميل الصفحات والملفات، ومنع التنزيل عبر روابط غير آمنة، وحماية أفضل عند فتح Word وExcel وPowerPoint وأرشيفات ZIP.\nتبويب يوتيوب بقى يوتيوب بس: أي لينك برّه يوتيوب يفتح في المتصفح العادي.\nإصلاح: سطر تالف واحد في سجل التحميل مبقاش يمسح السجل كله.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
