@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.17",
-  "versionCode": 223,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.17/adawaty-2.5.17.apk",
-  "sha256": "a26518f7a6afb18b21b801a1158e4ed211351f27d40c152b21abc36890e5b2a6",
-  "size": 73958126,
-  "notes": "تحديث أمني: تشديد تحميل الصفحات والملفات، ومنع التنزيل عبر روابط غير آمنة، وحماية أفضل عند فتح Word وExcel وPowerPoint وأرشيفات ZIP.\nتبويب يوتيوب بقى يوتيوب بس: أي لينك برّه يوتيوب يفتح في المتصفح العادي.\nإصلاح: سطر تالف واحد في سجل التحميل مبقاش يمسح السجل كله.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.19",
+  "versionCode": 225,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.19/adawaty-2.5.19.apk",
+  "sha256": "3567e13298ab6cfb171e0c46caee362061f9bf1f6ee626dc0b5632d74d0d3051",
+  "size": 73959002,
+  "notes": "إصلاح استخراج الصوت من يوتيوب: بقى يطلع MP3 حقيقي (MPEG Layer III) بدل ما يحفظ m4a.\nلو التحويل فشل، الصوت بيتحفظ بصيغته الأصلية (m4a) مع سبب الخطأ، بدل ما يضيع.\nتحسينات أمان في تحميل الصفحات والملفات وفتح Office وZIP.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
