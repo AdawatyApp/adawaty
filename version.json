@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.21",
-  "versionCode": 227,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.21/adawaty-2.5.21.apk",
-  "sha256": "48112b892240a66c96a6ab7362031f26e10e4cb72d091f1c70f799992e792c4b",
-  "size": 73960138,
-  "notes": "إصلاح: تمرير صفحات PDF بالإصبع بقى بيقلب الصفحة. قبل كده الأزرار بس كانت شغالة.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.22",
+  "versionCode": 228,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.22/adawaty-2.5.22.apk",
+  "sha256": "267aadc9466d6ce69dfdbdb6071c00fb9b136ef513654c612d5786e6ea8bcce2",
+  "size": 73961713,
+  "notes": "OCR: كلمة «مدمج» الغلط اتشالت عن العربية، وبقى ليها زرار تنزيل وحجمها بيظهر.\nلو التنزيل فشل، التطبيق بيقول السبب بالعربي: مفيش نت، أو الملف ناقص، أو بصمته غلط — بدل رسالة عامة.\nتمرير صفحات PDF بقى يتبع اتجاه اللغة: في العربي السحب ناحية اليمين بيقلب للصفحة الجاية.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
