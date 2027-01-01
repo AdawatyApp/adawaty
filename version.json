@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.27",
-  "versionCode": 233,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.27/adawaty-2.5.27.apk",
-  "sha256": "9b993801aa8d805b93944edeb0c783912c5ddd4ec44c61550b3b17b028e7045f",
-  "size": 73965598,
-  "notes": "نسخة تجريبية للتحديث من داخل التطبيق. نفس 2.5.26 بالظبط، الفرق الوحيد رقم الإصدار.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.28",
+  "versionCode": 234,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.28/adawaty-2.5.28.apk",
+  "sha256": "7af21d5d5fb6815d49cad759c6b34f75d89d7c4b8ace803b4937195a359aef7e",
+  "size": 73965970,
+  "notes": "قراءة النص بقت أحسن: البرنامج بيقرأ السطور كأعمدة، وبيبدأ بالصورة المحسّنة، فالكلمات العربية اللي كانت ملخبطة بقت تطلع صح.\n«تحسين الصورة قبل القراءة» بقى مفعّل من الأول.\nالتعليم على جزء من الصورة بقى أسهل: المقابض أكبر، وتقدر تسحب من جوه المستطيل نفسه.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
 }
