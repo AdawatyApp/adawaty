@@ -1,8 +1,8 @@
 {
-  "versionName": "2.5.30",
-  "versionCode": 236,
-  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.30/adawaty-2.5.30.apk",
-  "sha256": "88263927d13be19f719a1e1a856e94b8b55af3a81ce9e230375af1a438ca7046",
-  "size": 88355441,
-  "notes": "قراءة العربي بقت تشتغل على المحرك الجديد من غير ما تظبط أي إعداد. قبل كده كانت لازم تختار «العربية» بنفسك، والتلقائي كان بيروح للمحرك القديم — وده اللي خلّى التحديث اللي فات يبان من غير فايدة.\nالشاشة بقت بتقولك المحرك اللي اشتغل: «المحرك: ورقة (Waraqa)».\nالإنجليزي زي ما هو، ومش محتاج تنزّل موديل عربي تاني.\n\nنسخة arm64-v8a، نفس مفتاح التوقيع."
+  "versionName": "2.5.31",
+  "versionCode": 237,
+  "apkUrl": "https://github.com/AdawatyApp/adawaty/releases/download/v2.5.31/adawaty-2.5.31.apk",
+  "sha256": "c7d9f3bc025807bf994a095f80d9e818941b7c9a82a755110be471afd8b47b81",
+  "size": 88355795,
+  "notes": ""
 }
