@@ -53,6 +53,14 @@
     box-shadow:0 12px 26px -14px rgba(20,184,166,.9);border:0
   }
   .btn:hover{filter:brightness(1.06)}
+  .btn-web{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:0 0 12px;padding:11px 16px;border-radius:12px;text-decoration:none;
+    background:transparent;border:1px solid var(--line);color:var(--text);
+    font-weight:600;font-size:.95rem
+  }
+  .btn-web:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-web small{color:var(--muted);font-weight:500}
   .btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
   .sha{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);
     border-radius:12px;padding:9px 12px;font-size:.78rem;color:var(--muted);overflow:hidden}
@@ -112,6 +120,9 @@
     <a class="btn" id="latest-btn" href="#" aria-disabled="true" data-goatcounter-click="download-apk" data-goatcounter-title="تحميل APK" data-goatcounter-no-session="1">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span id="latest-btn-text">تحميل APK</span>
+    </a>
+    <a class="btn-web" id="web-btn" href="/adawaty/web/">
+      نسخة الويب <small>— تشتغل من المتصفح من غير تثبيت</small>
     </a>
     <div class="sha" id="latest-sha" hidden>
       <span>SHA-256</span>
